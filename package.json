@@ -7,6 +7,7 @@
   "scripts": {
     "dev:api": "bun --cwd apps/api --hot src/index.ts",
     "check:api": "bun --cwd apps/api run typecheck",
+    "test": "bun test",
     "typecheck": "bun run --filter '*' typecheck"
   }
 }

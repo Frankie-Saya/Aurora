@@ -6,6 +6,7 @@ import { authRoutes } from "./modules/auth/auth.routes";
 import { requireAuth } from "./modules/auth/auth.routes";
 import { migrate } from "./infrastructure/database/migrate";
 import { sql } from "./infrastructure/database/postgres";
+import { projectRoutes } from "./modules/projects/transport/project.routes";
 
 await migrate();
 
@@ -14,6 +15,7 @@ app.use("/api/*", cors({ origin: env.webOrigin, credentials: true, allowHeaders:
 app.get("/", (c) => c.json({ name: "Aurora API", version: "0.1.0", docs: "/api/v1" }));
 app.route("/health", healthRoutes);
 app.route("/api/v1/auth", authRoutes);
+app.route("/api/v1/projects", projectRoutes);
 app.get("/api/v1/me", async (c) => {
   const claims = await requireAuth(c.req.header("Authorization"));
   if (!claims || typeof claims.sub !== "string") return c.json({ error: { code: "UNAUTHENTICATED", message: "A valid access token is required" } }, 401);

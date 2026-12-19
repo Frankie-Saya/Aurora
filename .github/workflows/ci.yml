@@ -12,5 +12,7 @@ jobs:
         with:
           bun-version: 1.5.0
       - run: bun install
-      - run: bunx tsc --noEmit -p apps/api/tsconfig.json
+      - run: bun run test
+      - run: bun run typecheck
+      - run: bun --cwd apps/web-react run build
       - run: docker build -f apps/api/Dockerfile .
