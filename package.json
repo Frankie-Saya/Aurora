@@ -1,0 +1,12 @@
+{
+  "name": "aurora-platform",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "bun@1.5.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:api": "bun --cwd apps/api --hot src/index.ts",
+    "check:api": "bun --cwd apps/api run typecheck",
+    "typecheck": "bun run --filter '*' typecheck"
+  }
+}
