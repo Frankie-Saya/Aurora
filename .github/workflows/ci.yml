@@ -15,4 +15,6 @@ jobs:
       - run: bun run test
       - run: bun run typecheck
       - run: bun --cwd apps/web-react run build
+      - run: bun --cwd apps/web-angular run build
       - run: docker build -f apps/api/Dockerfile .
+      - run: docker build -f apps/web-angular/Dockerfile .

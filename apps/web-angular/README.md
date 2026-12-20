@@ -1,5 +1,7 @@
 # Angular portal
 
-The Angular client is the second portal implementation in this portfolio workspace. It will share the versioned `/api/v1` contract with the React client. Keep its feature areas aligned with the API bounded contexts (`auth`, `projects`, `teams`) and put shared transport/auth concerns in core services.
+This standalone Angular application is the second Aurora portal implementation. It uses the same `/api/v1` auth and projects contract as the React portal and is served by Nginx in its own container.
 
-Scaffold this client with Angular CLI when starting the Angular-specific vertical slice; the React client currently provides the first visual portal shell.
+Run `bun --cwd apps/web-angular run start` for development or `bun --cwd apps/web-angular run build` for a production build. In Compose, open [http://localhost:8081](http://localhost:8081). Its Nginx container proxies API requests to the `api` service.
+
+The access token stays in memory. Refresh uses the API's HTTP-only cookie and rotates the Redis-backed session. Project reads and writes send the bearer access token.
