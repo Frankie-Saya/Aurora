@@ -7,6 +7,7 @@ import { requireAuth } from "./modules/auth/auth.routes";
 import { migrate } from "./infrastructure/database/migrate";
 import { sql } from "./infrastructure/database/postgres";
 import { projectRoutes } from "./modules/projects/transport/project.routes";
+import { accountRoutes } from "./modules/accounts/transport/account.routes";
 
 await migrate();
 
@@ -16,13 +17,7 @@ app.get("/", (c) => c.json({ name: "Aurora API", version: "0.1.0", docs: "/api/v
 app.route("/health", healthRoutes);
 app.route("/api/v1/auth", authRoutes);
 app.route("/api/v1/projects", projectRoutes);
-app.get("/api/v1/me", async (c) => {
-  const claims = await requireAuth(c.req.header("Authorization"));
-  if (!claims || typeof claims.sub !== "string") return c.json({ error: { code: "UNAUTHENTICATED", message: "A valid access token is required" } }, 401);
-  const [user] = await sql<{ id: string; email: string; role: string; created_at: Date }[]>`select id, email, role, created_at from users where id = ${claims.sub} limit 1`;
-  if (!user) return c.json({ error: { code: "UNAUTHENTICATED", message: "Account no longer exists" } }, 401);
-  return c.json({ data: { id: user.id, email: user.email, role: user.role, createdAt: user.created_at } });
-});
+app.route("/api/v1/me", accountRoutes);
 app.get("/api/v1/admin/users", async (c) => {
   const claims = await requireAuth(c.req.header("Authorization"));
   if (!claims || typeof claims.sub !== "string") return c.json({ error: { code: "UNAUTHENTICATED", message: "A valid access token is required" } }, 401);

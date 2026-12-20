@@ -38,6 +38,8 @@ Versioned endpoints use `/api/v1`. Successful responses return a `data` object o
 
 Protected requests send `Authorization: Bearer <accessToken>`. Access tokens are short lived. Refresh tokens are opaque, stored in an HTTP-only cookie, and backed by Redis with rotation on refresh. Project endpoints under `/api/v1/projects` are scoped to the authenticated owner. The admin user listing requires the `admin` role; a local admin can be promoted with `bun --cwd apps/api run promote-admin <email>`.
 
+The authenticated account page supports a display name, phone number, and profile image URL. Phone numbers are profile details and are not used for SMS verification. Password changes require the current password and revoke refresh sessions. Two-factor authentication uses an authenticator app (TOTP); setup requires the current password, TOTP seeds are encrypted with `TOTP_ENCRYPTION_KEY`, and recovery codes are shown once when MFA is enabled. Use a distinct production secret for `TOTP_ENCRYPTION_KEY` and keep it in the deployment secret manager.
+
 ## CI and deployment direction
 
 The GitHub Actions workflow installs dependencies, runs the existing Bun tests and type checks, builds the React client, and builds the API image. The API and React portal have separate Dockerfiles; Compose supplies PostgreSQL and Redis for local use.

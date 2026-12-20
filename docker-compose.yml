@@ -16,6 +16,7 @@ services:
       DATABASE_URL: postgres://aurora:aurora@postgres:5432/aurora
       REDIS_URL: redis://redis:6379
       JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-me-32chars}
+      TOTP_ENCRYPTION_KEY: ${TOTP_ENCRYPTION_KEY:-local-totp-encryption-key-change-me-32chars}
       JWT_ISSUER: aurora-api
       JWT_AUDIENCE: aurora-portal
       WEB_ORIGIN: http://localhost:8080
