@@ -6,13 +6,6 @@ services:
     ports: ["8080:8080"]
     depends_on: [api]
     restart: unless-stopped
-  web-angular:
-    build:
-      context: .
-      dockerfile: apps/web-angular/Dockerfile
-    ports: ["8081:8080"]
-    depends_on: [api]
-    restart: unless-stopped
   api:
     build:
       context: .

@@ -8,7 +8,6 @@ Aurora is a portfolio project for a containerized, full-stack workspace. The cur
 apps/
   api/          Bun + Hono API, organized by bounded context
   web-react/    React portal and Nginx container
-  web-angular/  Angular portal using the shared API contract
 ```
 
 The API is organized into modules under `apps/api/src/modules`. The projects module separates domain mapping, repository contracts, PostgreSQL persistence, and HTTP transport. Shared database and cache connections live under `infrastructure`.
@@ -19,9 +18,9 @@ Requirements: Bun 1.5 and Docker Compose.
 
 1. Copy `.env.example` to `.env` and set `JWT_SECRET` to a random value of at least 32 characters.
 2. Start the stack with `docker compose up --build`.
-3. Open the React portal at [http://localhost:8080](http://localhost:8080) or the Angular portal at [http://localhost:8081](http://localhost:8081). The API is also reachable at [http://localhost:3000](http://localhost:3000).
+3. Open the React portal at [http://localhost:8080](http://localhost:8080). The API is also reachable at [http://localhost:3000](http://localhost:3000).
 
-Compose starts PostgreSQL, Redis, the API, and both portal implementations. Each portal is served from its own Nginx container and proxies `/api` to the API. The API runs database setup on startup. Local development credentials for PostgreSQL are defined in `docker-compose.yml`; replace them before using this configuration outside a local environment.
+Compose starts PostgreSQL, Redis, the API, and the React portal. The portal is served from Nginx and proxies `/api` to the API. The API runs database setup on startup. Local development credentials for PostgreSQL are defined in `docker-compose.yml`; replace them before using this configuration outside a local environment.
 
 For API development outside Compose, start PostgreSQL and Redis, then run `bun install` and `bun run dev:api`. Run the React development server with `bun --cwd apps/web-react run dev`; the Vite proxy forwards `/api` and `/health` requests to the local API.
 
